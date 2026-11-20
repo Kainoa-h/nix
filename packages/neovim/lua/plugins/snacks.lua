@@ -234,6 +234,7 @@ return {
 				:map("<leader>uc")
 
 			Snacks.toggle.option("wrap", { name = "Word Wrap" }):map("<leader>uw")
+			Snacks.toggle.diagnostics():map("<leader>ud")
 		end,
 	},
 }
