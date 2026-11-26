@@ -13,13 +13,7 @@ return {
 			{
 				"<leader>a",
 				function()
-					require("codecompanion").toggle({
-						window_opts = {
-							layout = "float",
-							width = "0.9",
-							height = "1",
-						}
-					})
+					require("codecompanion").toggle({})
 				end,
 				mode = { "n", "v" },
 				desc = "CC Chat",
@@ -64,11 +58,23 @@ return {
 				},
 				interactions = {
 					chat = {
-						adapter = "opencode",
+							adapter = "codex",
+					},
+				},
+				display = {
+					chat = {
+						window = {
+							layout = "float",
+							width = function()
+								return vim.o.columns >= 160 and 100 or 0.9
+							end,
+							height = "1",
+							relative = "editor",
+						},
 					},
 				},
 			})
-			vim.cmd([[cab cc CodeCompanion]])
+			vim.cmd([[cab cc CodeCompanionChat]])
 		end,
 	},
 }
