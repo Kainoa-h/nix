@@ -35,6 +35,15 @@ return {
 			require("codecompanion").setup({
 				adapters = {
 					acp = {
+						agy = function()
+							return require("codecompanion.adapters").extend("cursor_cli", {
+								name = "agy",
+								formatted_name = "Antigravity",
+								commands = {
+									default = { "agy", "acp" },
+								},
+							})
+						end,
 						codex = function()
 							return require("codecompanion.adapters").extend("codex", {
 								defaults = {
