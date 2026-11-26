@@ -1,13 +1,13 @@
 # Nix Config
 
-My Nix flake, using Home Manager to manage a NixOS desktop, macOS laptop, and NixOS-WSL environment.
+My Nix flake, using Home Manager to manage NixOS hosts, macOS, and NixOS-WSL environments.
 
-| Host | Platform |
-| --- | --- |
-| `nix-muffin` | NixOS desktop |
-| `macbook` | macOS with nix-darwin |
-| `wsl-host` | NixOS-WSL |
-| `muffin-lite` | LG-Gram |
+| Host | Platform | Machine |
+| --- | --- | --- |
+| `nix-muffin` | NixOS | Ryzen Desktop |
+| `macbook` | nix-darwin (macOS) | M2 Air |
+| `wsl-host` | NixOS-WSL | Windows (WSL2) |
+| `muffin-lite` | NixOS | LG Gram |
 
 ## Structure
 
