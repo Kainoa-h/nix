@@ -44,6 +44,15 @@ return {
 								},
 							})
 						end,
+						opencode2 = function()
+							return require("codecompanion.adapters").extend("opencode", {
+								name = "opencode2",
+								formatted_name = "OpenCode",
+								commands = {
+									default = { "opencode2", "acp" },
+								},
+							})
+						end,
 						codex = function()
 							return require("codecompanion.adapters").extend("codex", {
 								defaults = {
