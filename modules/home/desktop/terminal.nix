@@ -60,6 +60,8 @@
         keybind = all:alt+cmd+down=scroll_page_lines:25
         keybind = all:alt+cmd+up=scroll_page_lines:-25
         keybind = shift+enter=text:\x1b\r
+
+        clipboard-read = allow
       '';
     };
 
