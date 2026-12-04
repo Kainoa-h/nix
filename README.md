@@ -5,7 +5,7 @@ My Nix flake, using Home Manager to manage NixOS hosts, macOS, and NixOS-WSL env
 | Host | Platform | Machine |
 | --- | --- | --- |
 | `nix-muffin` | NixOS | Ryzen Desktop |
-| `macbook` | nix-darwin (macOS) | M2 Air |
+| `muffin-oven` | nix-darwin (macOS) | M2 Air |
 | `wsl-host` | NixOS-WSL | Windows (WSL2) |
 | `muffin-lite` | NixOS | LG Gram |
 
@@ -45,7 +45,7 @@ nix run github:Kainoa-h/nix#nvim
 - Launcher: [Elephant](https://github.com/abenz1267/elephant) + [Walker](https://github.com/abenz1267/walker)
 - Wallpaper: [DecomposedMaw](https://ko-fi.com/s/44c7d66479)
 
-### macbook
+### muffin-oven
 ![](./images/macbook.png)
 - Window Manager: [Aerospace](https://github.com/nikitabobko/AeroSpace) + [SketchyBar](https://github.com/FelixKratz/SketchyBar)
 - Launcher: [Vorssaint](https://github.com/vorssaint/vorssaint-utils)

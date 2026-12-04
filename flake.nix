@@ -130,10 +130,10 @@
 
     darwinConfigurations = {
       # MacBook
-      macbook = nix-darwin.lib.darwinSystem {
+      muffin-oven = nix-darwin.lib.darwinSystem {
         specialArgs = { inherit inputs; };
         modules = [
-          ./hosts/macbook
+          ./hosts/muffin-oven
           inputs.home-manager.darwinModules.default
         ];
       };

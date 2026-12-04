@@ -37,7 +37,7 @@
       # Platform-specific rebuild
       nrs = if pkgs.stdenv.isLinux
             then "nixos-rebuild switch --flake $HOME/nixos-config#$(hostname) --sudo"
-            else "sudo darwin-rebuild switch --flake .#macbook";
+            else "sudo darwin-rebuild switch --flake $HOME/nixos-config#muffin-oven";
     }
     // lib.optionalAttrs pkgs.stdenv.isLinux {
       nvim-dev = "cd /home/kai/nixos-config && NVIM_DEV_CONFIG=/home/kai/nixos-config/packages/neovim nix run --impure .#nvim";
