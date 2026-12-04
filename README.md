@@ -40,30 +40,33 @@ nix run github:Kainoa-h/nix#nvim
 ## Hosts
 
 ### nix-muffin
-![](./images/desktop.jpg)
+![nix-muffin Desktop Screenshot](./images/desktop.jpg)
 - Window Manager: [Hyprland](https://github.com/hyprwm/hyprland) + [Waybar](https://github.com/alexays/waybar)
 - Launcher: [Elephant](https://github.com/abenz1267/elephant) + [Walker](https://github.com/abenz1267/walker)
 - Wallpaper: [DecomposedMaw](https://ko-fi.com/s/44c7d66479)
 
 ### muffin-oven
-![](./images/macbook.png)
+![muffin-oven Desktop Screenshot](./images/macbook.png)
 - Window Manager: [Aerospace](https://github.com/nikitabobko/AeroSpace) + [SketchyBar](https://github.com/FelixKratz/SketchyBar)
 - Launcher: [Vorssaint](https://github.com/vorssaint/vorssaint-utils)
 - Wallpaper: [Catino](https://www.patreon.com/catinoworld/posts/catinoxp-124641128)
 
 
 ### muffin-lite
-![](./images/muffin-lite.jpg)
+![muffin-lite Desktop Screenshot](./images/muffin-lite.jpg)
 - Window Manager: [Hyprland](https://github.com/hyprwm/hyprland) + [Waybar](https://github.com/alexays/waybar)
 - Launcher: [Elephant](https://github.com/abenz1267/elephant) + [Walker](https://github.com/abenz1267/walker)
 - Wallpaper: idk
 
 ## Custom Keymap with [Kanata](https://github.com/jtroo/kanata)
-![](./images/keymap-main.svg)
+![Kanata Keymap Main Layer](./images/keymap-main.svg)
 
 
 Details in [blog post](https://www.kainoaho.com/blog/33-key-laptop-layout/)
+
 <details>
-    <summary>Exapnd for full keymap</summary>
-    ![](./images/keymap.svg)
+<summary>Expand for full keymap</summary>
+
+![Full Kanata keymap](./images/keymap.svg)
+
 </details>
