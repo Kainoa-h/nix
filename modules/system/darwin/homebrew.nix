@@ -31,6 +31,7 @@
       "tailscale-app"
       "zed"
       "codex"
+      "antigravity-cli"
     ];
 
     # CLI tools not in nixpkgs or better via brew
@@ -39,6 +40,7 @@
       "kainoa-h/homebrew-tap/ncspot-controller"
       "kainoa-h/homebrew-tap/kanata-layer-observer"
       "opencode"
+      "codex-acp"
     ];
 
     # Mac App Store apps (requires mas-cli)
