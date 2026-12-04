@@ -19,6 +19,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     nix-darwin = {
       url = "github:LnL7/nix-darwin";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -80,6 +85,26 @@
     forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
     neovimModule = nixpkgs.lib.modules.importApply ./packages/neovim/module.nix inputs;
     neovimWrapper = wrappers.lib.evalModule neovimModule;
+    rexServer = hostName: {
+      users.users.kai.linger = true;
+
+      home-manager.users.kai = {
+        imports = [ inputs.rex.homeManagerModules.default ];
+
+        programs.ssh = {
+          enable = true;
+          enableDefaultConfig = false;
+        };
+
+        services.rex = {
+          enable = true;
+          tailscale = {
+            enable = true;
+            hostname = "${hostName}-rex";
+          };
+        };
+      };
+    };
   in {
     packages = forAllSystems (system:
       let
@@ -104,7 +129,7 @@
       # Main desktop
       nix-muffin = nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs; };
-        modules = [ ./hosts/nix-muffin ];
+        modules = [ ./hosts/nix-muffin (rexServer "nix-muffin") ];
       };
 
       wsl-host = nixpkgs.lib.nixosSystem {
@@ -113,11 +138,12 @@
         modules = [
           nixos-wsl.nixosModules.default
           ./hosts/wsl-host
+          (rexServer "wsl-host")
         ];
       };
 
       muffin-lite = nixpkgs.lib.nixosSystem {
-	specialArgs = { inherit inputs; };
+        specialArgs = { inherit inputs; };
         modules = [ ./hosts/muffin-lite ];
       };
 
