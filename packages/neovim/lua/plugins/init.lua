@@ -60,6 +60,11 @@ if not vim.g.started_by_firenvim then
 				require("yanky").setup({
 					-- generally just don't want yanky syncing with system clipboard
 					system_clipboard = { sync_with_ring = false },
+					-- Rex accepts OSC 52 writes, but reads time out.
+					-- Yanky tries to read after a write to update its histroy
+					-- This prevents yanky from reading, so that OSC 52 clipboard writes don't trigger a read that will timeout
+					-- Allowing OSC 52 writes via `<leader>y` without yanky triggering a read which times out
+					ring = vim.env.REX_BLOCK and { ignore_registers = { "_", "+", "*" } } or nil,
 				})
 			end,
 		},
