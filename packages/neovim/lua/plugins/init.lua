@@ -57,7 +57,10 @@ if not vim.g.started_by_firenvim then
 				},
 			},
 			after = function(_)
-				require("yanky").setup({})
+				require("yanky").setup({
+					-- generally just don't want yanky syncing with system clipboard
+					system_clipboard = { sync_with_ring = false },
+				})
 			end,
 		},
 		{
