@@ -16,6 +16,7 @@
     rsync
     dysk
     dust
+    unrar
   ] ++ lib.optionals pkgs.stdenv.isLinux [
     # linux/wayland-specific tools
     wl-clipboard
