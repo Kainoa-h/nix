@@ -24,6 +24,7 @@
       "font-hack-nerd-font"
       "sf-symbols"
       "font-caskaydia-cove-nerd-font"
+      "font-sketchybar-app-font"
       "chromium"
       "pearcleaner"
       "betterdisplay"
