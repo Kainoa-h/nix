@@ -133,12 +133,14 @@ inputs:
     data = null;
     runtimePkgs = with pkgs; [
       vscode-langservers-extracted
+      emmet-ls
     ];
   };
   config.specs.css = {
     data = null;
     runtimePkgs = with pkgs; [
       vscode-langservers-extracted
+      emmet-ls
     ];
   };
   config.specs.csharp = {

@@ -69,9 +69,10 @@ return {
 		-- set up our on_attach function once before the spec loads
 		before = function(_)
 			local document_highlight_group = vim.api.nvim_create_augroup("LspDocumentHighlight", { clear = true })
+			local lsp_group = vim.api.nvim_create_augroup("UserLspConfig", { clear = true })
 
 			vim.api.nvim_create_autocmd("LspAttach", {
-				group = vim.api.nvim_create_augroup("UserLspConfig", { clear = true }),
+				group = lsp_group,
 				callback = function(args)
 					local client = vim.lsp.get_client_by_id(args.data.client_id)
 					if not client then
@@ -79,8 +80,13 @@ return {
 					end
 
 					local bufnr = args.buf
-					-- don't attach lsp on preview gitsigns previews
+					-- don't keep lsp attached on gitsigns preview buffers
 					if vim.api.nvim_buf_get_name(bufnr):match("^gitsigns://") then
+						vim.schedule(function()
+							if vim.api.nvim_buf_is_valid(bufnr) then
+								vim.lsp.buf_detach_client(bufnr, client.id)
+							end
+						end)
 						return
 					end
 
@@ -138,8 +144,37 @@ return {
 
 					-- Create a command `:Format` local to the LSP buffer
 					vim.api.nvim_buf_create_user_command(bufnr, "Format", function(_)
-						vim.lsp.buf.format()
-					end, { desc = "Format current buffer with LSP" })
+						nixInfo.lze.trigger_load("conform.nvim")
+						local ok, conform = pcall(require, "conform")
+						if ok then
+							conform.format({
+								bufnr = bufnr,
+								lsp_format = "fallback",
+								async = true,
+								timeout_ms = 5000,
+							})
+						else
+							vim.lsp.buf.format({ bufnr = bufnr })
+						end
+					end, { desc = "Format current buffer with conform or LSP" })
+				end,
+			})
+
+			vim.api.nvim_create_autocmd("LspDetach", {
+				group = lsp_group,
+				callback = function(args)
+					local bufnr = args.buf
+					if not vim.api.nvim_buf_is_valid(bufnr) or not vim.b[bufnr].lsp_document_highlight_enabled then
+						return
+					end
+					for _, other in ipairs(vim.lsp.get_clients({ bufnr = bufnr })) do
+						if other.id ~= args.data.client_id and other:supports_method("textDocument/documentHighlight") then
+							return
+						end
+					end
+					vim.api.nvim_buf_call(bufnr, vim.lsp.buf.clear_references)
+					vim.api.nvim_clear_autocmds({ group = document_highlight_group, buffer = bufnr })
+					vim.b[bufnr].lsp_document_highlight_enabled = false
 				end,
 			})
 		end,
