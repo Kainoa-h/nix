@@ -2,7 +2,8 @@ return {
 	{
 		"blink.cmp",
 		auto_enable = true,
-		event = "DeferredUIEnter",
+		event = { "InsertEnter", "CmdlineEnter" },
+		dep_of = { "nvim-lspconfig" },
 		after = function(_)
 			require("blink.cmp").setup({
 				-- 'default' (recommended) for mappings similar to built-in completions (C-y to accept)
