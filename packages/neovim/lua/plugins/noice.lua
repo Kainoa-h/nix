@@ -4,18 +4,6 @@ return {
     dep_of = { "noice.nvim" },
   },
   {
-    "nvim-notify",
-    dep_of = { "noice.nvim" },
-    after = function(_)
-      require("notify").setup({ stages = "fade", timeout = 2000 })
-
-      vim.keymap.set("n", "<leader>snl", function() require("noice").cmd("last") end, { desc = "Noice Last Message" })
-      vim.keymap.set("n", "<leader>snh", function() require("noice").cmd("history") end, { desc = "Noice History" })
-      vim.keymap.set("n", "<leader>sna", function() require("noice").cmd("all") end, { desc = "Noice All" })
-      vim.keymap.set("n", "<leader>snd", function() require("noice").cmd("dismiss") end, { desc = "Dismiss All" })
-    end,
-  },
-  {
     "noice.nvim",
     event = "DeferredUIEnter",
     after = function(_)
@@ -36,6 +24,11 @@ return {
 	},
 	presets = { bottom_search = true, command_palette = true },
       })
+
+      vim.keymap.set("n", "<leader>snl", function() require("noice").cmd("last") end, { desc = "Noice Last Message" })
+      vim.keymap.set("n", "<leader>snh", function() require("noice").cmd("history") end, { desc = "Noice History" })
+      vim.keymap.set("n", "<leader>sna", function() require("noice").cmd("all") end, { desc = "Noice All" })
+      vim.keymap.set("n", "<leader>snd", function() require("noice").cmd("dismiss") end, { desc = "Dismiss All" })
     end,
   },
 }

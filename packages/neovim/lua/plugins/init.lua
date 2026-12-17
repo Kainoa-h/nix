@@ -36,7 +36,6 @@ if not vim.g.started_by_firenvim then
 		{ import = "plugins.noice" },
 		{ import = "plugins.gitsigns" },
 		{ import = "plugins.bufferline" },
-		{ import = "plugins.no-neck-pain" },
 		{ import = "plugins.render-markdown" },
 		{ import = "plugins.context_vt" },
 		{ import = "plugins.venv-selector" },

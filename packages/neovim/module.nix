@@ -283,13 +283,11 @@ inputs:
       ))
       noice-nvim
       nui-nvim
-      nvim-notify
       flash-nvim
       mini-files
       mini-icons
       bufferline-nvim
       firenvim
-      no-neck-pain-nvim
       render-markdown-nvim
       nvim_context_vt
       todo-comments-nvim

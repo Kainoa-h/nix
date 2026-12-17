@@ -11,16 +11,14 @@ return {
 			-- I also like this color
 			vim.api.nvim_set_hl(0, "MySnacksIndent", { fg = "#32a88f" })
 			require("snacks").setup({
-				explorer = { replace_netrw = true },
+				notifier = { timeout = 2000 },
+				zen = { win = { width = 100 } },
 				picker = {
 					sources = {
 						files = {
 							layout = {
 								preset = "telescope",
 							},
-						},
-						explorer = {
-							auto_close = true,
 						},
 					},
 				},
@@ -118,9 +116,9 @@ return {
 			end
 
 			-- NOTE: we aren't loading this lazily, and the keybinds already are so it is fine to just set these here
-			vim.keymap.set("n", "<leader>e", function()
-				Snacks.explorer.open()
-			end, { desc = "Snacks file explorer" })
+			vim.keymap.set("n", "<leader>bg", function()
+				Snacks.zen()
+			end, { desc = "Toggle Zen Mode" })
 			vim.keymap.set({ "n", "t" }, "<c-/>", function()
 				Snacks.terminal.toggle()
 			end, { desc = "Snacks Terminal" })
