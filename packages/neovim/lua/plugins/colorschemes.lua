@@ -2,17 +2,10 @@ return {
 	{
 		-- lze specs need a name
 		"trigger_colorscheme",
-		-- lazy loaded colorscheme.
-		-- This means you will need to add the colorscheme you want to lze sometime before VimEnter is done
-		event = "VimEnter",
-		-- Also, lze can load more than just plugins.
-		-- The default load field contains vim.cmd.packadd
-		-- Here we override it to schedule when our colorscheme is loaded
+		lazy = false,
+		priority = 1100,
 		load = function(_name)
-			-- schedule so it runs after VimEnter
-			vim.schedule(function()
-				vim.cmd.colorscheme(nixInfo("vague", "settings", "colorscheme"))
-			end)
+			vim.cmd.colorscheme(nixInfo("vague", "settings", "colorscheme"))
 		end,
 	},
 	{
