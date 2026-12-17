@@ -64,7 +64,9 @@ nixInfo.lze.register_handlers({
 		modify = function(plugin)
 			if vim.g.nix_info_plugin_name then
 				if type(plugin.for_cat) == "string" then
-					plugin.enabled = nixInfo(false, "settings", "cats", plugin.for_cat)
+					if not nixInfo(false, "settings", "cats", plugin.for_cat) then
+						plugin.enabled = false
+					end
 				elseif type(plugin.for_cat) == "table" then
 					local enabled = false
 					for _, cat in ipairs(plugin.for_cat) do
@@ -73,7 +75,9 @@ nixInfo.lze.register_handlers({
 							break
 						end
 					end
-					plugin.enabled = enabled
+					if not enabled then
+						plugin.enabled = false
+					end
 				end
 			end
 			return plugin

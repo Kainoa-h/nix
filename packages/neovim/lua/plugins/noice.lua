@@ -1,10 +1,12 @@
 return {
   {
     "nui.nvim",
+    auto_enable = true,
     dep_of = { "noice.nvim" },
   },
   {
     "noice.nvim",
+    auto_enable = true,
     event = "DeferredUIEnter",
     after = function(_)
       require("noice").setup({
