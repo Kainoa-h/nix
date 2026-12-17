@@ -22,22 +22,13 @@
     "tray"
   ],
   "hyprland/workspaces": {
-    "format": "{icon} {windows}",
-    "window-rewrite": {
-      "class<chromium-browser>": "",
-      "class<discord>": "",
-      "class<thunderbird>": "",
-      "class<org.telegram.desktop>": "",
-      "class<Spotify>": "",
-      "class<kitty>": "",
-      "class<com.mitchellh.ghostty>": "",
-      "class<libreoffice-writer>": "",
-      "class<libreoffice-calc>": "",
-      "class<libreoffice-impress>": "",
-      "class<libreoffice-draw>": "",
-      "class<libreoffice-math>": ""
+    "format": "{icon}{windows}",
+    "workspace-taskbar": {
+      "enable": true,
+      "format": "{icon}",
+      "icon-size": 16,
+      "icon-theme": "Papirus-Dark"
     },
-    "window-rewrite-default": "",
     "format-icons": {
       "default": "",
       "1": "1",

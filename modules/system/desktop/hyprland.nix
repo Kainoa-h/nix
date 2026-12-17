@@ -26,6 +26,7 @@
     dunst
     libnotify
     gpu-screen-recorder-gtk # GUI app for screen recorder
+    papirus-icon-theme
   ];
 
   # Screen Recorder

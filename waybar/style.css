@@ -44,6 +44,24 @@ window#waybar {
     color: #fdf6e3;
 }
 
+#workspaces button:not(.empty) > box > label:first-child {
+    margin-right: 6px;
+}
+
+#workspaces button button {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0 0 0 2px;
+    box-shadow: none;
+    min-width: 0;
+}
+
+#workspaces button button:hover {
+    background: transparent;
+    border: none;
+}
+
 /* Other modules styling to match */
 #clock,
 #cpu,
