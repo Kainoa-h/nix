@@ -172,7 +172,10 @@ inputs:
     ];
   };
   config.specs.python = {
-    data = null;
+    lazy = true;
+    data = with pkgs.vimPlugins; [
+      venv-selector-nvim
+    ];
     runtimePkgs = with pkgs; [
       pyright
     ];
@@ -236,14 +239,48 @@ inputs:
       conform-nvim
       nvim-treesitter-textobjects
       # treesitter + grammars
-      nvim-treesitter.withAllGrammars
-      # This is for if you only want some of the grammars
-      # (nvim-treesitter.withPlugins (
-      #   plugins: with plugins; [
-      #     nix
-      #     lua
-      #   ]
-      # ))
+      (nvim-treesitter.withPlugins (
+        plugins: with plugins; [
+          angular
+          bash
+          c
+          c_sharp
+          css
+          diff
+          dockerfile
+          git_config
+          git_rebase
+          gitcommit
+          gitignore
+          html
+          ini
+          java
+          javascript
+          jsdoc
+          json
+          lua
+          luadoc
+          luap
+          markdown
+          markdown_inline
+          nix
+          printf
+          python
+          query
+          regex
+          rust
+          scss
+          sql
+          toml
+          tsx
+          typescript
+          vim
+          vimdoc
+          vue
+          xml
+          yaml
+        ]
+      ))
       noice-nvim
       nui-nvim
       nvim-notify
@@ -255,7 +292,6 @@ inputs:
       no-neck-pain-nvim
       render-markdown-nvim
       nvim_context_vt
-      venv-selector-nvim
       todo-comments-nvim
       codecompanion-nvim
       yanky-nvim
