@@ -35,7 +35,6 @@ return {
 						},
 					},
 				},
-				git = {},
 				terminal = {
 					win = {
 						width = 0.9,
@@ -132,6 +131,12 @@ return {
 			vim.keymap.set("n", "<leader>bg", function()
 				Snacks.zen()
 			end, { desc = "Toggle Zen Mode" })
+			vim.keymap.set("n", "<leader>bd", function()
+				Snacks.bufdelete()
+			end, { desc = "Delete buffer" })
+			vim.keymap.set("n", "<leader>bo", function()
+				Snacks.bufdelete.other()
+			end, { desc = "Close all buffers except current" })
 			vim.keymap.set({ "n", "t" }, "<c-/>", function()
 				Snacks.terminal.toggle()
 			end, { desc = "Snacks Terminal" })
