@@ -20,7 +20,12 @@ return {
 			require("snacks").setup({
 				bigfile = {},
 				notifier = { timeout = 2000 },
-				zen = { win = { width = 100 } },
+				zen = {
+					show = {
+						tabline = true,
+					},
+					win = { width = 100 },
+				},
 				picker = {
 					sources = {
 						files = {
