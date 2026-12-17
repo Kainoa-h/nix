@@ -116,6 +116,7 @@ inputs:
   };
 
   config.specs.rust = {
+    lazy = true;
     data = with pkgs.vimPlugins; [
       crates-nvim
     ];

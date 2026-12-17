@@ -318,7 +318,7 @@ return {
 	{
 		"crates.nvim",
 		for_cat = "rust",
-		ft = "toml",
+		event = { "BufRead Cargo.toml", "BufNewFile Cargo.toml" },
 		after = function(_)
 			require("crates").setup()
 		end,

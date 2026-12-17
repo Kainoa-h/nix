@@ -2,7 +2,10 @@ return {
 	{
 		"no-neck-pain.nvim",
 		auto_enable = true,
-		event = "DeferredUIEnter",
+		cmd = "NoNeckPain",
+		keys = {
+			{ "<leader>bg", "<CMD>NoNeckPain<CR>", desc = "No Neck Pain" },
+		},
 		after = function(plugin)
 			require("no-neck-pain").setup({
 				width = 100,
@@ -10,7 +13,6 @@ return {
 					right = { enabled = false },
 				}
 			})
-			vim.keymap.set("n", "<leader>bg", "<CMD>NoNeckPain<CR>")
 		end
 	}
 }

@@ -2,7 +2,10 @@ return {
 	{
 		"nvim_context_vt",
 		auto_enable = true,
-		event = "DeferredUIEnter",
+		event = { "BufReadPost", "BufNewFile" },
+		keys = {
+			{ "<leader>u;", desc = "Context virtual text" },
+		},
 		after = function(_)
 			local context_vt = require("nvim_context_vt")
 			local enabled = true

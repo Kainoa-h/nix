@@ -2,7 +2,7 @@ return {
 	{
 		"gitsigns.nvim",
 		auto_enable = true,
-		event = "DeferredUIEnter",
+		event = { "BufReadPre", "BufNewFile" },
 		-- cmd = { "" },
 		-- ft = "",
 		-- keys = "",
@@ -99,9 +99,16 @@ return {
 					map({ "o", "x" }, "ih", ":<C-U>Gitsigns select_hunk<CR>", { desc = "select git hunk" })
 				end,
 			})
-			vim.cmd([[hi GitSignsAdd guifg=#04de21]])
-			vim.cmd([[hi GitSignsChange guifg=#83fce6]])
-			vim.cmd([[hi GitSignsDelete guifg=#fa2525]])
+			local function set_gitsigns_hl()
+				vim.cmd([[hi GitSignsAdd guifg=#04de21]])
+				vim.cmd([[hi GitSignsChange guifg=#83fce6]])
+				vim.cmd([[hi GitSignsDelete guifg=#fa2525]])
+			end
+			set_gitsigns_hl()
+			vim.api.nvim_create_autocmd("ColorScheme", {
+				group = vim.api.nvim_create_augroup("UserGitSignsHl", { clear = true }),
+				callback = set_gitsigns_hl,
+			})
 		end,
 	},
 }

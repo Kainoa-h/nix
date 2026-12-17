@@ -71,12 +71,18 @@ if not vim.g.started_by_firenvim then
 		{
 			"todo-comments.nvim",
 			auto_enable = true,
-			event = "DeferredUIEnter",
+			event = { "BufReadPost", "BufNewFile" },
+			keys = {
+				{
+					"<leader>st",
+					function()
+						require("snacks").picker.todo_comments()
+					end,
+					desc = "Todo",
+				},
+			},
 			after = function(_)
 				require("todo-comments").setup({})
-				vim.keymap.set("n", "<leader>st", function()
-					require("snacks").picker.todo_comments()
-				end, { desc = "Todo" })
 			end,
 		},
 		{
@@ -97,7 +103,7 @@ if not vim.g.started_by_firenvim then
 		{
 			"fidget.nvim",
 			auto_enable = true,
-			event = "DeferredUIEnter",
+			event = "LspAttach",
 			after = function(plugin)
 				require("fidget").setup({})
 			end,
@@ -105,11 +111,12 @@ if not vim.g.started_by_firenvim then
 		{
 			"mini.files",
 			auto_enable = true,
-			event = "DeferredUIEnter",
+			keys = {
+				{ "<leader>fm", "<cmd>lua MiniFiles.open()<CR>", desc = "Mini Files" },
+				{ "<leader>fd", "<cmd>lua MiniFiles.open(vim.api.nvim_buf_get_name(0))<CR>", desc = "Mini Files in dir" },
+			},
 			after = function(plugin)
 				require("mini.files").setup({})
-				vim.keymap.set("n", "<leader>fm", "<cmd>lua MiniFiles.open()<CR>", { desc = "Mini Files" })
-				vim.keymap.set("n", "<leader>fd", "<cmd>lua MiniFiles.open(vim.api.nvim_buf_get_name(0))<CR>", { desc = "Mini Files in dir" })
 			end,
 		},
 		{

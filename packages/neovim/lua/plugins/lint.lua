@@ -3,7 +3,7 @@ return {
 		"nvim-lint",
 		auto_enable = true,
 		-- cmd = { "" },
-		event = "FileType",
+		event = "BufWritePre",
 		-- ft = "",
 		-- keys = "",
 		-- colorscheme = "",

@@ -2,7 +2,10 @@ return {
 	{
 		"codecompanion.nvim",
 		auto_enable = true,
-		event = "DeferredUIEnter",
+		cmd = { "CodeCompanion", "CodeCompanionChat", "CodeCompanionActions", "CodeCompanionCmd" },
+		beforeAll = function(_)
+			vim.cmd([[cab cc CodeCompanionChat]])
+		end,
 		keys = {
 			{
 				"<leader><C-a>",
@@ -74,7 +77,6 @@ return {
 					},
 				},
 			})
-			vim.cmd([[cab cc CodeCompanionChat]])
 		end,
 	},
 }

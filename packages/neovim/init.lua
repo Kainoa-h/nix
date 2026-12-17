@@ -98,6 +98,8 @@ end)
 -- NOTE: These 2 should be set up before any plugins with keybinds are loaded.
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
+-- Disable built-in ftplugin mappings to avoid conflicts with nvim-treesitter-textobjects.
+vim.g.no_plugin_maps = true
 
 -- [[ Setting options ]]
 -- See `:help vim.o`

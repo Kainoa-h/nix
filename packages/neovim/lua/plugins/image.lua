@@ -1,8 +1,31 @@
 return {
 	{
 		"image.nvim",
+		lazy = true,
 		auto_enable = true,
-		event = "DeferredUIEnter",
+		beforeAll = function(_)
+			vim.schedule(function()
+				if not _G.Snacks then
+					return
+				end
+				Snacks.toggle.new({
+					id = "markdown_images",
+					name = "Markdown Images",
+					get = function()
+						local image = package.loaded["image"]
+						return image ~= nil and image.is_enabled()
+					end,
+					set = function(enabled)
+						if enabled then
+							nixInfo.lze.trigger_load("image.nvim")
+							require("image").enable()
+						elseif package.loaded["image"] then
+							package.loaded["image"].disable()
+						end
+					end,
+				}):map("<leader>ui")
+			end)
+		end,
 		after = function(plugin)
 			local image = require("image")
 			image.setup({
@@ -35,20 +58,6 @@ return {
 				editor_only_render_when_focused = true, -- auto show/hide images when the editor gains/looses focus
 				tmux_show_only_in_active_window = true, -- auto show/hide images in the correct Tmux window (needs visual-activity off)
 			})
-			image.disable()
-
-			Snacks.toggle.new({
-				id = "markdown_images",
-				name = "Markdown Images",
-				get = image.is_enabled,
-				set = function(enabled)
-					if enabled then
-						image.enable()
-					else
-						image.disable()
-					end
-				end,
-			}):map("<leader>ui")
 		end,
 	},
 }
