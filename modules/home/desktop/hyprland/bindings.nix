@@ -135,6 +135,7 @@ in
     (bind "${mainMod} + SHIFT + S" (dispatch "window.move" [{ workspace = "special:magic"; }]) { })
     (bind "${mainMod} + mouse_down" (dispatch "focus" [{ workspace = "e+1"; }]) { })
     (bind "${mainMod} + mouse_up" (dispatch "focus" [{ workspace = "e-1"; }]) { })
+    (bind "${mainMod} + SHIFT + TAB" (dispatch "workspace.move" [{ monitor = "+1"; }]) { })
     (bind "${mainMod} + mouse:272" (dispatch "window.drag" [ ]) { mouse = true; })
     (bind "${mainMod} + mouse:273" (dispatch "window.resize" [ ]) { mouse = true; })
     (bind "XF86AudioRaiseVolume" (exec "${wpctl} set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+ && ${wpctl} set-mute @DEFAULT_AUDIO_SINK@ 0") { locked = true; repeating = true; })
