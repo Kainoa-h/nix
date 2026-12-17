@@ -11,6 +11,7 @@ return {
 			-- I also like this color
 			vim.api.nvim_set_hl(0, "MySnacksIndent", { fg = "#32a88f" })
 			require("snacks").setup({
+				bigfile = {},
 				notifier = { timeout = 2000 },
 				zen = { win = { width = 100 } },
 				picker = {

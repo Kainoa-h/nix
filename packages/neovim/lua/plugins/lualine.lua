@@ -46,6 +46,15 @@ return {
 				end,
 			})
 
+			local prose_filetypes = {
+				markdown = true,
+				text = true,
+				gitcommit = true,
+				org = true,
+				tex = true,
+				typst = true,
+			}
+
 			require("lualine").setup({
 				options = {
 					theme = "auto",
@@ -119,14 +128,19 @@ return {
 						{ "location", padding = { left = 0, right = 1 } },
 					},
 				lualine_z = {
-					function()
-						local wc = vim.fn.wordcount()
-						if wc.visual_words then
-							return tostring(wc.visual_words) .. " words"
-						else
-							return tostring(wc.words) .. " words"
-						end
-					end,
+					{
+						function()
+							local wc = vim.fn.wordcount()
+							if wc.visual_words then
+								return tostring(wc.visual_words) .. " words"
+							else
+								return tostring(wc.words) .. " words"
+							end
+						end,
+						cond = function()
+							return prose_filetypes[vim.bo.filetype] == true
+						end,
+					},
 				},
 				},
 				inactive_sections = {

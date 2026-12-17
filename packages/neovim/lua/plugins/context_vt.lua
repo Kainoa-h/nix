@@ -13,6 +13,8 @@ return {
 			context_vt.setup({
 				enabled = enabled,
 				prefix = "",
+				min_rows = 8,
+				disable_ft = { "markdown", "yaml", "json", "toml", "text", "bigfile" },
 			})
 
 			Snacks.toggle
