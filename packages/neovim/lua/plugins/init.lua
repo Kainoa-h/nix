@@ -122,7 +122,14 @@ if not vim.g.started_by_firenvim then
 			auto_enable = true,
 			keys = {
 				{ "<leader>fm", "<cmd>lua MiniFiles.open()<CR>", desc = "Mini Files" },
-				{ "<leader>fd", "<cmd>lua MiniFiles.open(vim.api.nvim_buf_get_name(0))<CR>", desc = "Mini Files in dir" },
+				{
+					"<leader>fd",
+					function()
+						local name = vim.api.nvim_buf_get_name(0)
+						MiniFiles.open(name ~= "" and name or nil)
+					end,
+					desc = "Mini Files in dir",
+				},
 			},
 			after = function(plugin)
 				require("mini.files").setup({})

@@ -101,30 +101,29 @@ return {
 			-- hopefully this can be removed one day
 			nixInfo.lazygit_fix = function(path, line)
 				local prev = vim.fn.bufnr("#")
-				local prev_win = vim.fn.bufwinid(prev)
+				local prev_win = prev ~= -1 and vim.fn.bufwinid(prev) or -1
+				local escaped = vim.fn.fnameescape(path)
 				vim.api.nvim_feedkeys("q", "n", false)
-				if line then
-					vim.api.nvim_buf_call(prev, function()
-						vim.cmd.edit(path)
-						local buf = vim.api.nvim_get_current_buf()
-						vim.schedule(function()
-							if buf then
-								vim.api.nvim_win_set_buf(prev_win, buf)
-								vim.api.nvim_win_set_cursor(0, { line or 0, 0 })
-							end
-						end)
-					end)
-				else
-					vim.api.nvim_buf_call(prev, function()
-						vim.cmd.edit(path)
-						local buf = vim.api.nvim_get_current_buf()
-						vim.schedule(function()
-							if buf then
-								vim.api.nvim_win_set_buf(prev_win, buf)
-							end
-						end)
+				local function open_in(win)
+					vim.api.nvim_win_call(win, function()
+						vim.cmd.edit(escaped)
+						if line then
+							vim.api.nvim_win_set_cursor(win, { math.max(1, tonumber(line) or 1), 0 })
+						end
 					end)
 				end
+				vim.schedule(function()
+					if prev_win ~= -1 and vim.api.nvim_win_is_valid(prev_win) then
+						open_in(prev_win)
+						return
+					end
+					for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+						if vim.api.nvim_win_get_config(win).relative == "" then
+							open_in(win)
+							return
+						end
+					end
+				end)
 			end
 
 			-- NOTE: we aren't loading this lazily, and the keybinds already are so it is fine to just set these here

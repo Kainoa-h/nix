@@ -3,7 +3,7 @@ return {
 		"lualine.nvim",
 		auto_enable = true,
 		event = "DeferredUIEnter",
-		before = function(_)
+		beforeAll = function(_)
 			vim.g.lualine_laststatus = vim.o.laststatus
 			if vim.fn.argc(-1) > 0 then
 				vim.o.statusline = " "
@@ -34,7 +34,7 @@ return {
 			local hl_cache = {}
 			local function get_hl_fg(name)
 				if hl_cache[name] == nil then
-					local hl = vim.api.nvim_get_hl(0, { name = name })
+					local hl = vim.api.nvim_get_hl(0, { name = name, link = false })
 					hl_cache[name] = hl.fg and string.format("#%06x", hl.fg) or false
 				end
 				return { fg = hl_cache[name] or nil }
