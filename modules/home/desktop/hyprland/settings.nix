@@ -40,6 +40,7 @@
         force_default_wallpaper = 0;
         disable_hyprland_logo = true;
       };
+      render.cm_auto_hdr = 0;
       input = {
         kb_layout = "us";
         follow_mouse = 1;
