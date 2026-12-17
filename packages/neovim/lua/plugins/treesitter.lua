@@ -8,6 +8,14 @@ return {
 			vim.o.foldlevel = 99
 			vim.o.foldlevelstart = 99
 
+			local ts_group = vim.api.nvim_create_augroup("UserTreesitter", { clear = true })
+
+			---@param win integer
+			local function enable_ts_folds(win)
+				vim.wo[win][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+				vim.wo[win][0].foldmethod = "expr"
+			end
+
 			---@param buf integer
 			---@param language string
 			local function treesitter_try_attach(buf, language)
@@ -18,10 +26,10 @@ return {
 				-- enables syntax highlighting and other treesitter features
 				vim.treesitter.start(buf, language)
 
-				-- enables treesitter based folds on windows showing buf
+				-- enables treesitter based folds strictly local to windows showing buf
+				vim.b[buf].ts_folds = true
 				for _, win in ipairs(vim.fn.win_findbuf(buf)) do
-					vim.wo[win].foldexpr = "v:lua.vim.treesitter.foldexpr()"
-					vim.wo[win].foldmethod = "expr"
+					enable_ts_folds(win)
 				end
 
 				-- enables treesitter based indentation
@@ -30,8 +38,18 @@ return {
 				return true
 			end
 
+			vim.api.nvim_create_autocmd("BufWinEnter", {
+				group = ts_group,
+				callback = function(args)
+					if vim.b[args.buf].ts_folds then
+						enable_ts_folds(vim.api.nvim_get_current_win())
+					end
+				end,
+			})
+
 			local installable_parsers = not nixInfo.isNix and require("nvim-treesitter").get_available() or {}
 			vim.api.nvim_create_autocmd("FileType", {
+				group = ts_group,
 				callback = function(args)
 					local buf, filetype = args.buf, args.match
 					local language = vim.treesitter.language.get_lang(filetype)
