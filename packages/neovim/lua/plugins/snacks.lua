@@ -9,7 +9,14 @@ return {
 		priority = 1000,
 		after = function(plugin)
 			-- I also like this color
-			vim.api.nvim_set_hl(0, "MySnacksIndent", { fg = "#32a88f" })
+			local function set_snacks_indent_hl()
+				vim.api.nvim_set_hl(0, "MySnacksIndent", { fg = "#32a88f" })
+			end
+			set_snacks_indent_hl()
+			vim.api.nvim_create_autocmd("ColorScheme", {
+				group = vim.api.nvim_create_augroup("MySnacksIndentHl", { clear = true }),
+				callback = set_snacks_indent_hl,
+			})
 			require("snacks").setup({
 				bigfile = {},
 				notifier = { timeout = 2000 },
@@ -186,9 +193,6 @@ return {
 				Snacks.picker.grep_word()
 			end, { desc = "Visual selection or ord" })
 			-- search
-			vim.keymap.set("n", "<leader>sb", function()
-				Snacks.picker.lines()
-			end, { desc = "Buffer Lines" })
 			vim.keymap.set("n", "<leader>sd", function()
 				Snacks.picker.diagnostics()
 			end, { desc = "Diagnostics" })

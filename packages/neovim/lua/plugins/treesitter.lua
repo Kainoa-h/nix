@@ -4,6 +4,10 @@ return {
 		lazy = false,
 		auto_enable = true,
 		after = function(plugin)
+			-- ensure folds are open to begin with without resetting on every FileType
+			vim.o.foldlevel = 99
+			vim.o.foldlevelstart = 99
+
 			---@param buf integer
 			---@param language string
 			local function treesitter_try_attach(buf, language)
@@ -14,14 +18,14 @@ return {
 				-- enables syntax highlighting and other treesitter features
 				vim.treesitter.start(buf, language)
 
-				-- enables treesitter based folds
-				vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
-				vim.wo.foldmethod = "expr"
-				-- ensure folds are open to begin with
-				vim.o.foldlevel = 99
+				-- enables treesitter based folds on windows showing buf
+				for _, win in ipairs(vim.fn.win_findbuf(buf)) do
+					vim.wo[win].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+					vim.wo[win].foldmethod = "expr"
+				end
 
 				-- enables treesitter based indentation
-				vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+				vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
 
 				return true
 			end

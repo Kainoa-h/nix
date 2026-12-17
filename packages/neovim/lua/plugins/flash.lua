@@ -10,9 +10,10 @@ return {
 		},
 		after = function(_)
 			require("flash").setup({
+				labels = "asdfghjklqwertyuiopzcvbnm",
 				modes = {
 					char = {
-						jump_labels = "asdfghjklqwertyuiopzcvbnm",
+						jump_labels = true,
 					},
 				},
 			})

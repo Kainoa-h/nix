@@ -17,7 +17,7 @@ return {
 				python = nixInfo(nil, "settings", "cats", "python") and { "ruff" } or nil,
 				css = nixInfo(nil, "settings", "cats", "css") and { "stylelint" } or nil,
 				scss = nixInfo(nil, "settings", "cats", "css") and { "stylelint" } or nil,
-				html = nixInfo(nil, "settings", "cats", "html") and { "html-tidy" } or nil,
+				html = nixInfo(nil, "settings", "cats", "html") and { "tidy" } or nil,
 				sql = nixInfo(nil, "settings", "cats", "sql") and { "sqlfluff" } or nil,
 			}
 

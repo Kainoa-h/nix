@@ -6,7 +6,7 @@ return {
 		-- event = "",
 		-- ft = "",
 		keys = {
-			{ "<leader>cf", desc = "Format File" },
+			{ "<leader>cf", mode = { "n", "v" }, desc = "Format File" },
 		},
 		-- colorscheme = "",
 		after = function(plugin)

@@ -51,7 +51,7 @@ if not vim.g.started_by_firenvim then
 					function()
 						Snacks.picker.yanky()
 					end,
-					mode = { "n", "x" },
+					mode = "n",
 					desc = "Yank History"
 				},
 			},

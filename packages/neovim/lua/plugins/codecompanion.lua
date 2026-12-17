@@ -71,7 +71,9 @@ return {
 							width = function()
 								return vim.o.columns >= 160 and 100 or 0.9
 							end,
-							height = "1",
+							height = function()
+								return vim.o.lines
+							end,
 							relative = "editor",
 						},
 					},
