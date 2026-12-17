@@ -1,13 +1,9 @@
 return {
 	{
-		"nvim-web-devicons",
-		dep_of = { "lualine.nvim" },
-	},
-	{
 		"lualine.nvim",
 		auto_enable = true,
 		event = "DeferredUIEnter",
-		before = function(_)
+		beforeAll = function(_)
 			vim.g.lualine_laststatus = vim.o.laststatus
 			if vim.fn.argc(-1) > 0 then
 				vim.o.statusline = " "
@@ -34,6 +30,30 @@ return {
 			}
 
 			vim.o.laststatus = vim.g.lualine_laststatus
+
+			local hl_cache = {}
+			local function get_hl_fg(name)
+				if hl_cache[name] == nil then
+					local hl = vim.api.nvim_get_hl(0, { name = name, link = false })
+					hl_cache[name] = hl.fg and string.format("#%06x", hl.fg) or false
+				end
+				return { fg = hl_cache[name] or nil }
+			end
+			vim.api.nvim_create_autocmd("ColorScheme", {
+				group = vim.api.nvim_create_augroup("LualineHlCache", { clear = true }),
+				callback = function()
+					hl_cache = {}
+				end,
+			})
+
+			local prose_filetypes = {
+				markdown = true,
+				text = true,
+				gitcommit = true,
+				org = true,
+				tex = true,
+				typst = true,
+			}
 
 			require("lualine").setup({
 				options = {
@@ -70,8 +90,7 @@ return {
 								return package.loaded["noice"] and require("noice").api.status.command.has()
 							end,
 							color = function()
-								local hl = vim.api.nvim_get_hl(0, { name = "Statement" })
-								return { fg = hl.fg and string.format("#%06x", hl.fg) or nil }
+								return get_hl_fg("Statement")
 							end,
 						},
 						{
@@ -82,8 +101,7 @@ return {
 								return package.loaded["noice"] and require("noice").api.status.mode.has()
 							end,
 							color = function()
-								local hl = vim.api.nvim_get_hl(0, { name = "Constant" })
-								return { fg = hl.fg and string.format("#%06x", hl.fg) or nil }
+								return get_hl_fg("Constant")
 							end,
 						},
 						{
@@ -110,14 +128,19 @@ return {
 						{ "location", padding = { left = 0, right = 1 } },
 					},
 				lualine_z = {
-					function()
-						local wc = vim.fn.wordcount()
-						if wc.visual_words then
-							return tostring(wc.visual_words) .. " words"
-						else
-							return tostring(wc.words) .. " words"
-						end
-					end,
+					{
+						function()
+							local wc = vim.fn.wordcount()
+							if wc.visual_words then
+								return tostring(wc.visual_words) .. " words"
+							else
+								return tostring(wc.words) .. " words"
+							end
+						end,
+						cond = function()
+							return prose_filetypes[vim.bo.filetype] == true
+						end,
+					},
 				},
 				},
 				inactive_sections = {
@@ -126,7 +149,6 @@ return {
 					},
 					lualine_x = { "filetype" },
 				},
-				extensions = { "neo-tree", "lazy", "fzf" },
 			})
 		end,
 	},

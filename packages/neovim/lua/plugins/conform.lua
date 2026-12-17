@@ -6,7 +6,7 @@ return {
 		-- event = "",
 		-- ft = "",
 		keys = {
-			{ "<leader>cf", desc = "Format File" },
+			{ "<leader>cf", mode = { "n", "v" }, desc = "Format File" },
 		},
 		-- colorscheme = "",
 		after = function(plugin)
@@ -37,8 +37,8 @@ return {
 
 			vim.keymap.set({ "n", "v" }, "<leader>cf", function()
 				conform.format({
-					lsp_fallback = true,
-					async = false,
+					lsp_format = "fallback",
+					async = true,
 					timeout_ms = 5000,
 				})
 			end, { desc = "Format File" })

@@ -1,7 +1,7 @@
 return {
 	{
 		"venv-selector.nvim",
-		auto_enable = true,
+		for_cat = "python",
 		ft = { "python" },
 		keys = {
 			{

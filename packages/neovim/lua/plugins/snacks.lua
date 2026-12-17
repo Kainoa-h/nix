@@ -9,9 +9,23 @@ return {
 		priority = 1000,
 		after = function(plugin)
 			-- I also like this color
-			vim.api.nvim_set_hl(0, "MySnacksIndent", { fg = "#32a88f" })
+			local function set_snacks_indent_hl()
+				vim.api.nvim_set_hl(0, "MySnacksIndent", { fg = "#32a88f" })
+			end
+			set_snacks_indent_hl()
+			vim.api.nvim_create_autocmd("ColorScheme", {
+				group = vim.api.nvim_create_augroup("MySnacksIndentHl", { clear = true }),
+				callback = set_snacks_indent_hl,
+			})
 			require("snacks").setup({
-				explorer = { replace_netrw = true },
+				bigfile = {},
+				notifier = { timeout = 2000 },
+				zen = {
+					show = {
+						tabline = true,
+					},
+					win = { width = 100 },
+				},
 				picker = {
 					sources = {
 						files = {
@@ -19,12 +33,8 @@ return {
 								preset = "telescope",
 							},
 						},
-						explorer = {
-							auto_close = true,
-						},
 					},
 				},
-				git = {},
 				terminal = {
 					win = {
 						width = 0.9,
@@ -91,36 +101,41 @@ return {
 			-- hopefully this can be removed one day
 			nixInfo.lazygit_fix = function(path, line)
 				local prev = vim.fn.bufnr("#")
-				local prev_win = vim.fn.bufwinid(prev)
+				local prev_win = prev ~= -1 and vim.fn.bufwinid(prev) or -1
+				local escaped = vim.fn.fnameescape(path)
 				vim.api.nvim_feedkeys("q", "n", false)
-				if line then
-					vim.api.nvim_buf_call(prev, function()
-						vim.cmd.edit(path)
-						local buf = vim.api.nvim_get_current_buf()
-						vim.schedule(function()
-							if buf then
-								vim.api.nvim_win_set_buf(prev_win, buf)
-								vim.api.nvim_win_set_cursor(0, { line or 0, 0 })
-							end
-						end)
-					end)
-				else
-					vim.api.nvim_buf_call(prev, function()
-						vim.cmd.edit(path)
-						local buf = vim.api.nvim_get_current_buf()
-						vim.schedule(function()
-							if buf then
-								vim.api.nvim_win_set_buf(prev_win, buf)
-							end
-						end)
+				local function open_in(win)
+					vim.api.nvim_win_call(win, function()
+						vim.cmd.edit(escaped)
+						if line then
+							vim.api.nvim_win_set_cursor(win, { math.max(1, tonumber(line) or 1), 0 })
+						end
 					end)
 				end
+				vim.schedule(function()
+					if prev_win ~= -1 and vim.api.nvim_win_is_valid(prev_win) then
+						open_in(prev_win)
+						return
+					end
+					for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+						if vim.api.nvim_win_get_config(win).relative == "" then
+							open_in(win)
+							return
+						end
+					end
+				end)
 			end
 
 			-- NOTE: we aren't loading this lazily, and the keybinds already are so it is fine to just set these here
-			vim.keymap.set("n", "<leader>e", function()
-				Snacks.explorer.open()
-			end, { desc = "Snacks file explorer" })
+			vim.keymap.set("n", "<leader>bg", function()
+				Snacks.zen()
+			end, { desc = "Toggle Zen Mode" })
+			vim.keymap.set("n", "<leader>bd", function()
+				Snacks.bufdelete()
+			end, { desc = "Delete buffer" })
+			vim.keymap.set("n", "<leader>bo", function()
+				Snacks.bufdelete.other()
+			end, { desc = "Close all buffers except current" })
 			vim.keymap.set({ "n", "t" }, "<c-/>", function()
 				Snacks.terminal.toggle()
 			end, { desc = "Snacks Terminal" })
@@ -187,9 +202,6 @@ return {
 				Snacks.picker.grep_word()
 			end, { desc = "Visual selection or ord" })
 			-- search
-			vim.keymap.set("n", "<leader>sb", function()
-				Snacks.picker.lines()
-			end, { desc = "Buffer Lines" })
 			vim.keymap.set("n", "<leader>sd", function()
 				Snacks.picker.diagnostics()
 			end, { desc = "Diagnostics" })

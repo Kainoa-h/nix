@@ -2,7 +2,10 @@ return {
 	{
 		"codecompanion.nvim",
 		auto_enable = true,
-		event = "DeferredUIEnter",
+		cmd = { "CodeCompanion", "CodeCompanionChat", "CodeCompanionActions", "CodeCompanionCmd" },
+		beforeAll = function(_)
+			vim.cmd([[cab cc CodeCompanionChat]])
+		end,
 		keys = {
 			{
 				"<leader><C-a>",
@@ -68,13 +71,14 @@ return {
 							width = function()
 								return vim.o.columns >= 160 and 100 or 0.9
 							end,
-							height = "1",
+							height = function()
+								return vim.o.lines
+							end,
 							relative = "editor",
 						},
 					},
 				},
 			})
-			vim.cmd([[cab cc CodeCompanionChat]])
 		end,
 	},
 }

@@ -2,7 +2,7 @@ return {
 	{
 		"gitsigns.nvim",
 		auto_enable = true,
-		event = "DeferredUIEnter",
+		event = { "BufReadPre", "BufNewFile" },
 		-- cmd = { "" },
 		-- ft = "",
 		-- keys = "",
@@ -32,7 +32,7 @@ return {
 							return "]c"
 						end
 						vim.schedule(function()
-							gs.next_hunk()
+							gs.nav_hunk("next")
 						end)
 						return "<Ignore>"
 					end, { expr = true, desc = "Jump to next hunk" })
@@ -42,7 +42,7 @@ return {
 							return "[c"
 						end
 						vim.schedule(function()
-							gs.prev_hunk()
+							gs.nav_hunk("prev")
 						end)
 						return "<Ignore>"
 					end, { expr = true, desc = "Jump to previous hunk" })
@@ -53,7 +53,7 @@ return {
 							return "]c"
 						end
 						vim.schedule(function()
-							gs.next_hunk()
+							gs.nav_hunk("next")
 						end)
 						return "<Ignore>"
 					end, { expr = true, desc = "Jump to next hunk" })
@@ -63,17 +63,17 @@ return {
 							return "[c"
 						end
 						vim.schedule(function()
-							gs.prev_hunk()
+							gs.nav_hunk("prev")
 						end)
 						return "<Ignore>"
 					end, { expr = true, desc = "Jump to previous hunk" })
 
 					-- Actions
 					-- visual mode
-					map("v", "<leader>hs", function()
+					map("v", "<leader>gs", function()
 						gs.stage_hunk({ vim.fn.line("."), vim.fn.line("v") })
 					end, { desc = "stage git hunk" })
-					map("v", "<leader>hr", function()
+					map("v", "<leader>gr", function()
 						gs.reset_hunk({ vim.fn.line("."), vim.fn.line("v") })
 					end, { desc = "reset git hunk" })
 					-- normal mode
@@ -93,15 +93,22 @@ return {
 
 					-- Toggles
 					map("n", "<leader>gtb", gs.toggle_current_line_blame, { desc = "toggle git blame line" })
-					map("n", "<leader>gtd", gs.toggle_deleted, { desc = "toggle git show deleted" })
+					map("n", "<leader>gtd", gs.preview_hunk_inline, { desc = "preview git deleted inline" })
 
 					-- Text object
 					map({ "o", "x" }, "ih", ":<C-U>Gitsigns select_hunk<CR>", { desc = "select git hunk" })
 				end,
 			})
-			vim.cmd([[hi GitSignsAdd guifg=#04de21]])
-			vim.cmd([[hi GitSignsChange guifg=#83fce6]])
-			vim.cmd([[hi GitSignsDelete guifg=#fa2525]])
+			local function set_gitsigns_hl()
+				vim.cmd([[hi GitSignsAdd guifg=#04de21]])
+				vim.cmd([[hi GitSignsChange guifg=#83fce6]])
+				vim.cmd([[hi GitSignsDelete guifg=#fa2525]])
+			end
+			set_gitsigns_hl()
+			vim.api.nvim_create_autocmd("ColorScheme", {
+				group = vim.api.nvim_create_augroup("UserGitSignsHl", { clear = true }),
+				callback = set_gitsigns_hl,
+			})
 		end,
 	},
 }

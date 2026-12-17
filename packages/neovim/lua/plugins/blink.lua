@@ -2,7 +2,8 @@ return {
 	{
 		"blink.cmp",
 		auto_enable = true,
-		event = "DeferredUIEnter",
+		event = { "InsertEnter", "CmdlineEnter" },
+		dep_of = { "nvim-lspconfig" },
 		after = function(_)
 			require("blink.cmp").setup({
 				-- 'default' (recommended) for mappings similar to built-in completions (C-y to accept)
@@ -71,12 +72,14 @@ return {
 					},
 				},
 				sources = {
-					default = { "lsp", "path", "buffer", "omni", "codecompanion" },
+					default = { "lsp", "path", "buffer" },
+					per_filetype = {
+						codecompanion = { inherit_defaults = true, "codecompanion" },
+					},
 					providers = {
 						codecompanion = {
 							name = "CodeCompanion",
 							module = "codecompanion.providers.completion.blink",
-							enabled = true,
 							score_offset = 10,
 						},
 						path = {

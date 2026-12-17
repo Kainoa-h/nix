@@ -36,7 +36,6 @@ if not vim.g.started_by_firenvim then
 		{ import = "plugins.noice" },
 		{ import = "plugins.gitsigns" },
 		{ import = "plugins.bufferline" },
-		{ import = "plugins.no-neck-pain" },
 		{ import = "plugins.render-markdown" },
 		{ import = "plugins.context_vt" },
 		{ import = "plugins.venv-selector" },
@@ -52,7 +51,7 @@ if not vim.g.started_by_firenvim then
 					function()
 						Snacks.picker.yanky()
 					end,
-					mode = { "n", "x" },
+					mode = "n",
 					desc = "Yank History"
 				},
 			},
@@ -71,12 +70,18 @@ if not vim.g.started_by_firenvim then
 		{
 			"todo-comments.nvim",
 			auto_enable = true,
-			event = "DeferredUIEnter",
+			event = { "BufReadPost", "BufNewFile" },
+			keys = {
+				{
+					"<leader>st",
+					function()
+						require("snacks").picker.todo_comments()
+					end,
+					desc = "Todo",
+				},
+			},
 			after = function(_)
 				require("todo-comments").setup({})
-				vim.keymap.set("n", "<leader>st", function()
-					require("snacks").picker.todo_comments()
-				end, { desc = "Todo" })
 			end,
 		},
 		{
@@ -97,19 +102,37 @@ if not vim.g.started_by_firenvim then
 		{
 			"fidget.nvim",
 			auto_enable = true,
-			event = "DeferredUIEnter",
+			event = "LspAttach",
 			after = function(plugin)
 				require("fidget").setup({})
 			end,
 		},
 		{
+			"mini.icons",
+			auto_enable = true,
+			on_require = { "mini.icons", "nvim-web-devicons" },
+			dep_of = { "lualine.nvim", "bufferline.nvim", "render-markdown.nvim", "which-key.nvim", "mini.files" },
+			after = function(_)
+				require("mini.icons").setup()
+				require("mini.icons").mock_nvim_web_devicons()
+			end,
+		},
+		{
 			"mini.files",
 			auto_enable = true,
-			event = "DeferredUIEnter",
+			keys = {
+				{ "<leader>fm", "<cmd>lua MiniFiles.open()<CR>", desc = "Mini Files" },
+				{
+					"<leader>fd",
+					function()
+						local name = vim.api.nvim_buf_get_name(0)
+						MiniFiles.open(name ~= "" and name or nil)
+					end,
+					desc = "Mini Files in dir",
+				},
+			},
 			after = function(plugin)
 				require("mini.files").setup({})
-				vim.keymap.set("n", "<leader>fm", "<cmd>lua MiniFiles.open()<CR>", { desc = "Mini Files" })
-				vim.keymap.set("n", "<leader>fd", "<cmd>lua MiniFiles.open(vim.api.nvim_buf_get_name(0))<CR>", { desc = "Mini Files in dir" })
 			end,
 		},
 		{
@@ -121,23 +144,14 @@ if not vim.g.started_by_firenvim then
 					preset = "helix",
 				})
 				require("which-key").add({
-					{ "<leader><leader>", group = "buffer commands" },
-					{ "<leader><leader>_", hidden = true },
+					{ "<leader>b", group = "[b]uffer" },
 					{ "<leader>c", group = "[c]ode" },
 					{ "<leader>cl", group = "Framework LSPs" },
-					{ "<leader>c_", hidden = true },
-					{ "<leader>d", group = "[d]ocument" },
-					{ "<leader>d_", hidden = true },
+					{ "<leader>f", group = "[f]iles" },
 					{ "<leader>g", group = "[g]it" },
-					{ "<leader>g_", hidden = true },
-					{ "<leader>m", group = "[m]arkdown" },
-					{ "<leader>m_", hidden = true },
-					{ "<leader>r", group = "[r]ename" },
-					{ "<leader>r_", hidden = true },
 					{ "<leader>s", group = "[s]earch" },
 					{ "<leader>sn", group = "noice" },
-					{ "<leader>t", group = "[t]oggles" },
-					{ "<leader>t_", hidden = true },
+					{ "<leader>u", group = "[u]i/toggles" },
 				})
 			end,
 		},

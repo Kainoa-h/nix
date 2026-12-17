@@ -57,17 +57,6 @@ inputs:
         config.nvim-lib.neovimPlugins.vague-nvim
       ];
   };
-  # If you don't want the boilerplate of a whole option in settings, you could just pass stuff
-  config.info.testvalue = {
-    some = "stuff";
-    goes = "here";
-  };
-  # and grab it in lua with `require(vim.g.nix_info_plugin_name)(nil, "info", "testvalue", "some") == "stuff"`
-  # Tip: in your nvim command line run:
-  # `:lua require('lzextras').debug.display(require(vim.g.nix_info_plugin_name))`
-  config.settings.anothertestvalue = {
-    settings = "can also accept freeform values";
-  };
 
   # If the defaults are fine, you can just provide the `.data` field
   # In this case, a list of specs, instead of a single plugin like above
@@ -116,6 +105,7 @@ inputs:
   };
 
   config.specs.rust = {
+    lazy = true;
     data = with pkgs.vimPlugins; [
       crates-nvim
     ];
@@ -143,26 +133,24 @@ inputs:
     data = null;
     runtimePkgs = with pkgs; [
       vscode-langservers-extracted
+      emmet-ls
     ];
   };
   config.specs.css = {
     data = null;
     runtimePkgs = with pkgs; [
       vscode-langservers-extracted
+      emmet-ls
     ];
   };
   config.specs.csharp = {
-    data = with pkgs.vimPlugins; [
-      nvim-dap
-    ];
+    data = null;
     runtimePkgs = with pkgs; [
       roslyn-ls
     ];
   };
   config.specs.java = {
-    data = with pkgs.vimPlugins; [
-      nvim-jdtls
-    ];
+    data = null;
     runtimePkgs = with pkgs; [
       jdt-language-server
     ];
@@ -186,7 +174,10 @@ inputs:
     ];
   };
   config.specs.python = {
-    data = null;
+    lazy = true;
+    data = with pkgs.vimPlugins; [
+      venv-selector-nvim
+    ];
     runtimePkgs = with pkgs; [
       pyright
     ];
@@ -219,7 +210,6 @@ inputs:
     runtimePkgs = with pkgs; [
       git
       lazygit
-      tree-sitter
       fd
       ripgrep
       imagemagick
@@ -251,27 +241,57 @@ inputs:
       conform-nvim
       nvim-treesitter-textobjects
       # treesitter + grammars
-      nvim-treesitter.withAllGrammars
-      # This is for if you only want some of the grammars
-      # (nvim-treesitter.withPlugins (
-      #   plugins: with plugins; [
-      #     nix
-      #     lua
-      #   ]
-      # ))
+      (nvim-treesitter.withPlugins (
+        plugins: with plugins; [
+          angular
+          bash
+          c
+          c_sharp
+          css
+          diff
+          dockerfile
+          git_config
+          git_rebase
+          gitcommit
+          gitignore
+          html
+          ini
+          java
+          javascript
+          jsdoc
+          json
+          lua
+          luadoc
+          luap
+          markdown
+          markdown_inline
+          nix
+          printf
+          python
+          query
+          regex
+          rust
+          scss
+          sql
+          toml
+          tsx
+          typescript
+          vim
+          vimdoc
+          vue
+          xml
+          yaml
+        ]
+      ))
       noice-nvim
       nui-nvim
-      nvim-notify
-      nvim-web-devicons
       flash-nvim
       mini-files
       mini-icons
       bufferline-nvim
       firenvim
-      no-neck-pain-nvim
       render-markdown-nvim
       nvim_context_vt
-      venv-selector-nvim
       todo-comments-nvim
       codecompanion-nvim
       yanky-nvim
@@ -315,7 +335,7 @@ inputs:
       # You could do this too
       # config.before = lib.mkDefault [ "INIT_MAIN" ];
     };
-  config.runtimePkgs = config.specCollect (acc: v: acc ++ (v.runtimePkgs or [ ])) [ ];
+  config.runtimePkgs = lib.unique (config.specCollect (acc: v: acc ++ (v.runtimePkgs or [ ])) [ ]);
 
   # Inform our lua of which top level specs are enabled
   options.settings.cats = lib.mkOption {

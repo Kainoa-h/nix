@@ -58,13 +58,26 @@ nixInfo.lze.register_handlers({
 	},
 	{
 		-- we made an options.settings.cats with the value of enable for our top level specs
-		-- give for_cat = "name" to disable if that one is not enabled
+		-- give for_cat = "name" (or a list of names, enabled if any matches) to disable if not enabled
 		spec_field = "for_cat",
 		set_lazy = false,
 		modify = function(plugin)
 			if vim.g.nix_info_plugin_name then
 				if type(plugin.for_cat) == "string" then
-					plugin.enabled = nixInfo(false, "settings", "cats", plugin.for_cat)
+					if not nixInfo(false, "settings", "cats", plugin.for_cat) then
+						plugin.enabled = false
+					end
+				elseif type(plugin.for_cat) == "table" then
+					local enabled = false
+					for _, cat in ipairs(plugin.for_cat) do
+						if nixInfo(false, "settings", "cats", cat) then
+							enabled = true
+							break
+						end
+					end
+					if not enabled then
+						plugin.enabled = false
+					end
 				end
 			end
 			return plugin
@@ -98,6 +111,8 @@ end)
 -- NOTE: These 2 should be set up before any plugins with keybinds are loaded.
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
+-- Disable built-in ftplugin mappings to avoid conflicts with nvim-treesitter-textobjects.
+vim.g.no_plugin_maps = true
 
 -- [[ Setting options ]]
 -- See `:help vim.o`
@@ -165,23 +180,20 @@ vim.o.termguicolors = true
 vim.api.nvim_create_autocmd("FileType", {
 	desc = "remove formatoptions",
 	callback = function()
-		vim.opt.formatoptions:remove({ "c", "r", "o" })
+		vim.opt_local.formatoptions:remove({ "c", "r", "o" })
 	end,
 })
 
 -- [[ Highlight on yank ]]
--- See `:help vim.highlight.on_yank()`
+-- See `:help vim.hl.on_yank()`
 local highlight_group = vim.api.nvim_create_augroup("YankHighlight", { clear = true })
 vim.api.nvim_create_autocmd("TextYankPost", {
 	callback = function()
-		vim.highlight.on_yank()
+		vim.hl.on_yank()
 	end,
 	group = highlight_group,
 	pattern = "*",
 })
-
-vim.g.netrw_liststyle = 0
-vim.g.netrw_banner = 0
 
 -- [[ Basic Keymaps ]]
 
@@ -197,9 +209,7 @@ vim.keymap.set("n", "N", "Nzzzv", { desc = "Previous Search Result" })
 vim.keymap.set("n", "H", "<cmd>BufferLineCyclePrev<CR>", { desc = "Previous buffer" })
 vim.keymap.set("n", "L", "<cmd>BufferLineCycleNext<CR>", { desc = "Next buffer" })
 vim.keymap.set("n", "<leader>l", "<cmd>b#<CR>", { desc = "Last buffer" })
-vim.keymap.set("n", "<leader>bd", "<cmd>bdelete<CR>", { desc = "delete buffer" })
 vim.keymap.set("n", "<leader>br", "<cmd>e<CR>", { desc = "Read buffer" })
-vim.keymap.set("n", "<leader>bo", ":<C-u>%bd|e#|bd#<CR>", { desc = "Close all buffers except current" })
 
 vim.keymap.set("n", "<C-h>", "<C-w>h", { desc = "Go to left window" })
 vim.keymap.set("n", "<C-j>", "<C-w>j", { desc = "Go to lower window" })
