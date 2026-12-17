@@ -4,6 +4,12 @@ return {
 		auto_enable = true,
 		event = "DeferredUIEnter",
 		after = function(plugin)
+			local diagnostic_icons = {
+				error = "󰅚 ",
+				warning = "󰀪 ",
+				info = "󰋽 ",
+				hint = "󰌶 ",
+			}
 			require("bufferline").setup({
 				options = {
 					mode = "buffers",
@@ -31,21 +37,14 @@ return {
 					diagnostics_update_in_insert = false,
 					diagnostics_update_on_event = true,
 					diagnostics_indicator = function(count, level, diagnostics_dict, context)
-						local icons = {
-							error = "󰅚 ",
-							warning = "󰀪 ",
-							info = "󰋽 ",
-							hint = "󰌶 ",
-						}
-
 						if diagnostics_dict.error then
-							return icons.error
+							return diagnostic_icons.error
 						elseif diagnostics_dict.warning then
-							return icons.warning
+							return diagnostic_icons.warning
 						elseif diagnostics_dict.info then
-							return icons.info
+							return diagnostic_icons.info
 						elseif diagnostics_dict.hint then
-							return icons.hint
+							return diagnostic_icons.hint
 						end
 
 						return ""
@@ -63,11 +62,6 @@ return {
 					enforce_regular_tabs = false,
 					always_show_bufferline = true,
 					auto_toggle_bufferline = true,
-					hover = {
-						enabled = true,
-						delay = 200,
-						reveal = { "close" },
-					},
 					sort_by = "insert_at_end",
 					pick = {
 						alphabet = "abcdefghijklmopqrstuvwxyzABCDEFGHIJKLMOPQRSTUVWXYZ1234567890",

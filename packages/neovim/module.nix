@@ -57,17 +57,6 @@ inputs:
         config.nvim-lib.neovimPlugins.vague-nvim
       ];
   };
-  # If you don't want the boilerplate of a whole option in settings, you could just pass stuff
-  config.info.testvalue = {
-    some = "stuff";
-    goes = "here";
-  };
-  # and grab it in lua with `require(vim.g.nix_info_plugin_name)(nil, "info", "testvalue", "some") == "stuff"`
-  # Tip: in your nvim command line run:
-  # `:lua require('lzextras').debug.display(require(vim.g.nix_info_plugin_name))`
-  config.settings.anothertestvalue = {
-    settings = "can also accept freeform values";
-  };
 
   # If the defaults are fine, you can just provide the `.data` field
   # In this case, a list of specs, instead of a single plugin like above
@@ -311,7 +300,7 @@ inputs:
       # You could do this too
       # config.before = lib.mkDefault [ "INIT_MAIN" ];
     };
-  config.runtimePkgs = config.specCollect (acc: v: acc ++ (v.runtimePkgs or [ ])) [ ];
+  config.runtimePkgs = lib.unique (config.specCollect (acc: v: acc ++ (v.runtimePkgs or [ ])) [ ]);
 
   # Inform our lua of which top level specs are enabled
   options.settings.cats = lib.mkOption {

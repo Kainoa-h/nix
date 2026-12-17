@@ -35,6 +35,21 @@ return {
 
 			vim.o.laststatus = vim.g.lualine_laststatus
 
+			local hl_cache = {}
+			local function get_hl_fg(name)
+				if hl_cache[name] == nil then
+					local hl = vim.api.nvim_get_hl(0, { name = name })
+					hl_cache[name] = hl.fg and string.format("#%06x", hl.fg) or false
+				end
+				return { fg = hl_cache[name] or nil }
+			end
+			vim.api.nvim_create_autocmd("ColorScheme", {
+				group = vim.api.nvim_create_augroup("LualineHlCache", { clear = true }),
+				callback = function()
+					hl_cache = {}
+				end,
+			})
+
 			require("lualine").setup({
 				options = {
 					theme = "auto",
@@ -70,8 +85,7 @@ return {
 								return package.loaded["noice"] and require("noice").api.status.command.has()
 							end,
 							color = function()
-								local hl = vim.api.nvim_get_hl(0, { name = "Statement" })
-								return { fg = hl.fg and string.format("#%06x", hl.fg) or nil }
+								return get_hl_fg("Statement")
 							end,
 						},
 						{
@@ -82,8 +96,7 @@ return {
 								return package.loaded["noice"] and require("noice").api.status.mode.has()
 							end,
 							color = function()
-								local hl = vim.api.nvim_get_hl(0, { name = "Constant" })
-								return { fg = hl.fg and string.format("#%06x", hl.fg) or nil }
+								return get_hl_fg("Constant")
 							end,
 						},
 						{
@@ -126,7 +139,6 @@ return {
 					},
 					lualine_x = { "filetype" },
 				},
-				extensions = { "neo-tree", "lazy", "fzf" },
 			})
 		end,
 	},
