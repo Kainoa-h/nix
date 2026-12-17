@@ -71,7 +71,7 @@ return {
 					},
 				},
 				sources = {
-					default = { "lsp", "path", "buffer", "omni" },
+					default = { "lsp", "path", "buffer" },
 					per_filetype = {
 						codecompanion = { inherit_defaults = true, "codecompanion" },
 					},
