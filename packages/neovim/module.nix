@@ -152,17 +152,13 @@ inputs:
     ];
   };
   config.specs.csharp = {
-    data = with pkgs.vimPlugins; [
-      nvim-dap
-    ];
+    data = null;
     runtimePkgs = with pkgs; [
       roslyn-ls
     ];
   };
   config.specs.java = {
-    data = with pkgs.vimPlugins; [
-      nvim-jdtls
-    ];
+    data = null;
     runtimePkgs = with pkgs; [
       jdt-language-server
     ];
