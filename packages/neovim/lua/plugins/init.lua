@@ -109,6 +109,16 @@ if not vim.g.started_by_firenvim then
 			end,
 		},
 		{
+			"mini.icons",
+			auto_enable = true,
+			on_require = { "mini.icons", "nvim-web-devicons" },
+			dep_of = { "lualine.nvim", "bufferline.nvim", "render-markdown.nvim", "which-key.nvim", "mini.files" },
+			after = function(_)
+				require("mini.icons").setup()
+				require("mini.icons").mock_nvim_web_devicons()
+			end,
+		},
+		{
 			"mini.files",
 			auto_enable = true,
 			keys = {

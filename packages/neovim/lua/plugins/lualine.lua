@@ -1,9 +1,5 @@
 return {
 	{
-		"nvim-web-devicons",
-		dep_of = { "lualine.nvim" },
-	},
-	{
 		"lualine.nvim",
 		auto_enable = true,
 		event = "DeferredUIEnter",

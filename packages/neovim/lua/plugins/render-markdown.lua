@@ -1,9 +1,5 @@
 return {
 	{
-		"mini.icons",
-		dep_of = { "render-markdown.nvim" },
-	},
-	{
 		"render-markdown.nvim",
 		auto_enable = true,
 		ft = { "markdown", "codecompanion" },
