@@ -215,7 +215,6 @@ inputs:
     runtimePkgs = with pkgs; [
       git
       lazygit
-      tree-sitter
       fd
       ripgrep
       imagemagick

@@ -26,7 +26,7 @@ return {
 				return true
 			end
 
-			local installable_parsers = require("nvim-treesitter").get_available()
+			local installable_parsers = not nixInfo.isNix and require("nvim-treesitter").get_available() or {}
 			vim.api.nvim_create_autocmd("FileType", {
 				callback = function(args)
 					local buf, filetype = args.buf, args.match
@@ -35,7 +35,7 @@ return {
 						return
 					end
 
-					if not treesitter_try_attach(buf, language) then
+					if not treesitter_try_attach(buf, language) and not nixInfo.isNix then
 						if vim.tbl_contains(installable_parsers, language) then
 							-- not already installed, so try to install them via nvim-treesitter if possible
 							require("nvim-treesitter").install(language):await(function()
