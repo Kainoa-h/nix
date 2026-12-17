@@ -38,7 +38,7 @@ return {
 			vim.keymap.set({ "n", "v" }, "<leader>cf", function()
 				conform.format({
 					lsp_fallback = true,
-					async = false,
+					async = true,
 					timeout_ms = 5000,
 				})
 			end, { desc = "Format File" })
