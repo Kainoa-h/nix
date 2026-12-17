@@ -7,6 +7,9 @@
     xwayland.enable = true;
   };
 
+  # Expose /dev/i2c-* to the i2c group for DDC/CI monitor brightness control.
+  hardware.i2c.enable = true;
+
   # XDG portals
   xdg.portal.enable = true;
   xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];

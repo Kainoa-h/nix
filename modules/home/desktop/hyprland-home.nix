@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 
 {
   imports = [
@@ -14,6 +14,8 @@
   };
 
   config = {
+    home.packages = [ pkgs.brightnessctl ];
+
     wayland.windowManager.hyprland = {
       enable = true;
       configType = "lua";

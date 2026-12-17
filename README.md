@@ -24,8 +24,7 @@ Managed via Home Manager
   bindings, and session services.
   - `bindings-lib.nix` provides helpers for Lua
     dispatchers and bindings;
-- `hosts/<host>/hyprland.nix` contains that machine's monitor rules and brightness
-  keys.
+- `hosts/<host>/hyprland.nix` contains that machine's monitor rules.
 - `hosts/<host>/home.nix` selects the wallpaper using `desktop.wallpaper.path`.
   - Can be set to `null` to disable the managed wallpaper daemon and service.
 
