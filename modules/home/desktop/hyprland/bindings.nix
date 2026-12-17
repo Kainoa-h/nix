@@ -4,6 +4,7 @@ let
   inherit (import ./bindings-lib.nix { inherit lib; }) bind dispatch exec;
   mainMod = "ALT";
   walker = lib.getExe config.programs.walker.package;
+  wpctl = "${pkgs.wireplumber}/bin/wpctl";
 
   screenshotFull = pkgs.writeShellApplication {
     name = "screenshot-full";
@@ -65,8 +66,8 @@ in
     (bind "${mainMod} + mouse_up" (dispatch "focus" [{ workspace = "e-1"; }]) { })
     (bind "${mainMod} + mouse:272" (dispatch "window.drag" [ ]) { mouse = true; })
     (bind "${mainMod} + mouse:273" (dispatch "window.resize" [ ]) { mouse = true; })
-    (bind "XF86AudioRaiseVolume" (exec "${pkgs.wireplumber}/bin/wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+") { locked = true; })
-    (bind "XF86AudioLowerVolume" (exec "${pkgs.wireplumber}/bin/wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-") { locked = true; })
+    (bind "XF86AudioRaiseVolume" (exec "${wpctl} set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+ && ${wpctl} set-mute @DEFAULT_AUDIO_SINK@ 0") { locked = true; repeating = true; })
+    (bind "XF86AudioLowerVolume" (exec "${wpctl} set-volume @DEFAULT_AUDIO_SINK@ 5%- && ${wpctl} set-mute @DEFAULT_AUDIO_SINK@ 0") { locked = true; repeating = true; })
     (bind "XF86AudioMute" (exec "${pkgs.wireplumber}/bin/wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle") { locked = true; })
     (bind "XF86AudioMicMute" (exec "${pkgs.wireplumber}/bin/wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle") { locked = true; })
     (bind "XF86AudioNext" (exec "${pkgs.playerctl}/bin/playerctl next") { locked = true; })
