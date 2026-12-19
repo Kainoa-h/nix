@@ -1,5 +1,8 @@
 (defcfg
   process-unmapped-keys yes
+  linux-dev-names-exclude (
+    "Oven Mittens Keyboard"
+  )
 )
 
 (deftemplate charmod (char mod)
